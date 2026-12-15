@@ -1,0 +1,29 @@
+{
+  "protected_keepalive": [
+    "com.example.local-llm-proxy"
+  ],
+  "protected_scheduled": [
+    "com.example.nightly-etl"
+  ],
+  "throughput_checks": [
+    {
+      "name": "jobs-db",
+      "sqlite_path": "~/.local/share/example/state.sqlite",
+      "query": "SELECT COUNT(*) FROM items WHERE status = 'DONE'",
+      "stall_minutes": 60,
+      "restart_label": "com.example.nightly-etl"
+    }
+  ],
+  "public_health_urls": [
+    "https://example.com/health"
+  ],
+  "cleanup_dirs": [
+    "~/.local/share/example/cache"
+  ],
+  "thresholds": {
+    "retry_cooldown_seconds": 7200,
+    "alert_cooldown_seconds": 86400,
+    "min_free_disk_gb": 20.0,
+    "stale_part_age_seconds": 1800
+  }
+}
