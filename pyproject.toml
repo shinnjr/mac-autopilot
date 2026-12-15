@@ -7,7 +7,7 @@ name = "mac-autopilot"
 version = "1.0.0"
 description = "Self-healing LaunchAgent, SQLite throughput, disk guardrail, and 24h-deduped alerting supervisor for headless macOS hosts"
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "All Rights Reserved" }
 requires-python = ">=3.11"
 dependencies = []
 
